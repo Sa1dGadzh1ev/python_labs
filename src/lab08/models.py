@@ -24,7 +24,7 @@ def validate_student(rec: dict) -> None:
         extra = sorted(repr(key) for key in keys - expected)
         details = []
         if missing:
-            details.append(f"нет полей {', '.join(missing)}")
+            details.append(f"нт полей {', '.join(missing)}")
         if extra:
             details.append(f"лишние поля {', '.join(extra)}")
         raise ValueError(f"Неверный набор полей ({', '.join(details)})")
@@ -71,7 +71,7 @@ def format_student(rec: dict) -> str:
     """Вернуть строку с фамилией, инициалами, группой, возрастом и GPA."""
     surname, *names = rec["fio"].split()
     initials = "".join(f"{name[0].upper()}." for name in names)
-    short_fio = f"{surname} {initials}".strip()
+    short_fio = f"{surname} {initials[:4]}".strip()
     age = student_age(rec)
     return f"{short_fio} ({rec['group'].strip()}), {age} лет, GPA {rec['gpa']:.2f}"
 
